@@ -1,0 +1,354 @@
+#version 3.7;
+#include "colors.inc"
+
+global_settings {
+    assumed_gamma 1.0
+}
+
+camera {
+    location <0, 2, -6>
+    look_at <0, 1.3, 0>
+}
+
+light_source {
+    <20, 30, -20>
+    color White
+}
+
+light_source {
+    <-20, 20, -10>
+    color rgb <0.4,0.4,0.4>
+}
+
+sky_sphere {
+    pigment {
+        gradient y
+        color_map {
+            [0.0 color rgb <0.8,0.9,1.0>]
+            [1.0 color rgb <0.3,0.6,1.0>]
+        }
+    }
+}
+
+plane {
+    y, -2
+    pigment {
+        color rgb <0.35,0.8,0.35>
+    }
+}
+
+union {
+
+    // Body
+
+    sphere {
+        <0,0,0>,1
+        scale <0.9,1.0,0.8>
+
+        pigment {
+            color rgb <0.97,0.97,0.97>
+        }
+    }
+
+    // Head
+
+    sphere {
+        <0,1.5,0>,1.15
+
+        pigment {
+            color White
+        }
+    }
+
+    // Left Ear
+
+    cylinder {
+        <-0.28,2.25,0>,
+        <-0.55,3.10,0>,
+        0.13
+
+        pigment {
+            color White
+        }
+    }
+
+    sphere {
+        <-0.55,3.10,0>,0.22
+
+        pigment {
+            color White
+        }
+    }
+
+    // Right Ear
+
+    cylinder {
+        <0.28,2.25,0>,
+        <0.55,3.10,0>,
+        0.13
+
+        pigment {
+            color White
+        }
+    }
+
+    sphere {
+        <0.55,3.10,0>,0.22
+
+        pigment {
+            color White
+        }
+    }
+
+    // Left Inner Ear
+
+    cylinder {
+        <-0.28,2.25,-0.01>,
+        <-0.55,3.10,-0.01>,
+        0.07
+
+        pigment {
+            color rgb <1.0,0.75,0.85>
+        }
+    }
+
+    // Right Inner Ear
+
+    cylinder {
+        <0.28,2.25,-0.01>,
+        <0.55,3.10,-0.01>,
+        0.07
+
+        pigment {
+            color rgb <1.0,0.75,0.85>
+        }
+    }
+
+    // Left Eye
+
+    sphere {
+        <-0.28,1.72,-1.02>,0.14
+
+        pigment {
+            color Black
+        }
+    }
+
+    // Eye Highlight
+
+    sphere {
+        <-0.22,1.80,-1.10>,0.04
+
+        pigment {
+            color White
+        }
+    }
+
+    // Right Eye
+
+    sphere {
+        <0.28,1.72,-1.02>,0.14
+
+        pigment {
+            color Black
+        }
+    }
+
+    // Eye Highlight
+
+    sphere {
+        <0.34,1.80,-1.10>,0.04
+
+        pigment {
+            color White
+        }
+    }
+
+    // Cheeks
+
+    sphere {
+        <-0.50,1.35,-1.02>,0.11
+
+        pigment {
+            color rgb <1.0,0.82,0.88>
+        }
+    }
+
+    sphere {
+        <0.50,1.35,-1.02>,0.11
+
+        pigment {
+            color rgb <1.0,0.82,0.88>
+        }
+    }
+
+    // Nose
+
+    sphere {
+        <0,1.42,-1.10>,0.09
+
+        pigment {
+            color rgb <1.0,0.55,0.75>
+        }
+    }
+
+    // Mouth
+
+    sphere {
+        <-0.08,1.22,-1.08>,0.03
+        pigment { color Black }
+    }
+
+    sphere {
+        <0.00,1.18,-1.10>,0.03
+        pigment { color Black }
+    }
+
+    sphere {
+        <0.08,1.22,-1.08>,0.03
+        pigment { color Black }
+    }
+
+    // Left Arm
+
+    cylinder {
+        <-0.45,0.45,0>,
+        <-1.15,0.10,0>,
+        0.14
+
+        pigment {
+            color White
+        }
+    }
+
+    sphere {
+        <-1.15,0.10,0>,0.16
+
+        pigment {
+            color White
+        }
+    }
+
+    // Right Arm
+
+    cylinder {
+        <0.45,0.45,0>,
+        <1.15,0.10,0>,
+        0.14
+
+        pigment {
+            color White
+        }
+    }
+
+    sphere {
+        <1.15,0.10,0>,0.16
+
+        pigment {
+            color White
+        }
+    }
+
+    // Left Leg
+
+    cylinder {
+        <-0.30,-0.80,0>,
+        <-0.55,-1.45,0>,
+        0.18
+
+        pigment {
+            color White
+        }
+    }
+
+    // Right Leg
+
+    cylinder {
+        <0.30,-0.80,0>,
+        <0.55,-1.45,0>,
+        0.18
+
+        pigment {
+            color White
+        }
+    }
+
+    // Feet
+
+    sphere {
+        <-0.55,-1.45,0>,0.24
+
+        pigment {
+            color White
+        }
+    }
+
+    sphere {
+        <0.55,-1.45,0>,0.24
+
+        pigment {
+            color White
+        }
+    }
+
+    // Tail
+
+    sphere {
+        <0,-0.15,0.82>,0.30
+
+        pigment {
+            color White
+        }
+    }
+}
+
+// Carrot
+
+cone {
+    <1.15,0.10,0>,0.15
+    <1.90,-0.55,0>,0
+
+    pigment {
+        color rgb <1.0,0.5,0.0>
+    }
+}
+
+// 葉１
+cone {
+    <1.15,0.10,0>,0.08
+    <0.95,0.45,0>,0
+
+    pigment {
+        color rgb <0.1,0.7,0.1>
+    }
+}
+
+// 葉２
+cone {
+    <1.20,0.10,0>,0.08
+    <1.35,0.50,0>,0
+
+    pigment {
+        color rgb <0.1,0.7,0.1>
+    }
+}
+
+// Tree
+
+cylinder {
+    <3,-2,0>,
+    <3,1,0>,
+    0.3
+
+    pigment {
+        color rgb <0.5,0.3,0.1>
+    }
+}
+
+sphere {
+    <3,2,0>,1.2
+
+    pigment {
+        color rgb <0.1,0.6,0.1>
+    }
+}
